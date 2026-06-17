@@ -1,0 +1,8 @@
+node_modules
+dist
+*.tsbuildinfo
+.eslintcache
+npm-debug.log
+.git
+.gitignore
+.DS_Store

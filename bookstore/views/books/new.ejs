@@ -1,0 +1,26 @@
+<%- include('../partials/header') %>
+
+<div class="page-head">
+  <h1>Ajouter un livre</h1>
+</div>
+
+<% if (error) { %>
+  <p class="flash error"><%= error %></p>
+<% } %>
+
+<form action="/books" method="POST" class="form">
+  <label>
+    Titre
+    <input type="text" name="title" required autofocus />
+  </label>
+  <label>
+    Auteur
+    <input type="text" name="author" required />
+  </label>
+  <div class="form-actions">
+    <button type="submit" class="btn">Enregistrer</button>
+    <a href="/books">Annuler</a>
+  </div>
+</form>
+
+<%- include('../partials/footer') %>

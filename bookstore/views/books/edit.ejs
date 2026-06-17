@@ -1,0 +1,26 @@
+<%- include('../partials/header') %>
+
+<div class="page-head">
+  <h1>Modifier le livre</h1>
+</div>
+
+<% if (error) { %>
+  <p class="flash error"><%= error %></p>
+<% } %>
+
+<form action="/books/<%= book.id %>" method="POST" class="form">
+  <label>
+    Titre
+    <input type="text" name="title" value="<%= book.title %>" required />
+  </label>
+  <label>
+    Auteur
+    <input type="text" name="author" value="<%= book.author %>" required />
+  </label>
+  <div class="form-actions">
+    <button type="submit" class="btn">Mettre à jour</button>
+    <a href="/books">Annuler</a>
+  </div>
+</form>
+
+<%- include('../partials/footer') %>

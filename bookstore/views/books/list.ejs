@@ -1,0 +1,41 @@
+<%- include('../partials/header') %>
+
+<div class="page-head">
+  <h1>Liste des livres</h1>
+  <a class="btn" href="/books/new">+ Ajouter un livre</a>
+</div>
+
+<% if (message) { %>
+  <p class="flash"><%= message %></p>
+<% } %>
+
+<% if (books.length === 0) { %>
+  <p class="empty">Aucun livre pour le moment. Cliquez sur « Ajouter un livre ».</p>
+<% } else { %>
+  <table class="table">
+    <thead>
+      <tr>
+        <th>Titre</th>
+        <th>Auteur</th>
+        <th class="col-actions">Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% books.forEach(function (book) { %>
+        <tr>
+          <td><%= book.title %></td>
+          <td><%= book.author %></td>
+          <td class="col-actions">
+            <a href="/books/<%= book.id %>">Voir</a>
+            <a href="/books/<%= book.id %>/edit">Modifier</a>
+            <form action="/books/<%= book.id %>/delete" method="POST" onsubmit="return confirm('Supprimer ce livre ?');">
+              <button type="submit" class="link-danger">Supprimer</button>
+            </form>
+          </td>
+        </tr>
+      <% }); %>
+    </tbody>
+  </table>
+<% } %>
+
+<%- include('../partials/footer') %>

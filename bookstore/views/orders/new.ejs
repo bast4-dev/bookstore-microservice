@@ -1,0 +1,35 @@
+<%- include('../partials/header') %>
+
+<div class="page-head">
+  <h1>Nouvelle commande</h1>
+</div>
+
+<% if (error) { %>
+  <p class="flash error"><%= error %></p>
+<% } %>
+
+<form action="/orders" method="POST" class="form">
+  <label>
+    Nom du client
+    <input type="text" name="customerName" required autofocus />
+  </label>
+  <label>
+    Montant total (€)
+    <input type="number" step="0.01" name="totalAmount" required />
+  </label>
+  <label>
+    Statut
+    <select name="status">
+      <option value="pending">pending</option>
+      <option value="paid">paid</option>
+      <option value="shipped">shipped</option>
+      <option value="cancelled">cancelled</option>
+    </select>
+  </label>
+  <div class="form-actions">
+    <button type="submit" class="btn">Enregistrer</button>
+    <a href="/orders">Annuler</a>
+  </div>
+</form>
+
+<%- include('../partials/footer') %>

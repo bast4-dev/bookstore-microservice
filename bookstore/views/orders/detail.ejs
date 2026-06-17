@@ -1,0 +1,25 @@
+<%- include('../partials/header') %>
+
+<div class="page-head">
+  <h1>Commande de <%= order.customerName %></h1>
+</div>
+
+<dl class="details">
+  <dt>Client</dt>
+  <dd><%= order.customerName %></dd>
+  <dt>Montant total</dt>
+  <dd><%= order.totalAmount %> €</dd>
+  <dt>Statut</dt>
+  <dd><%= order.status %></dd>
+  <dt>Date</dt>
+  <dd><%= order.orderDate %></dd>
+  <dt>Identifiant</dt>
+  <dd class="mono"><%= order.id %></dd>
+</dl>
+
+<p class="actions-row">
+  <a class="btn" href="/orders/<%= order.id %>/edit">Modifier</a>
+  <a href="/orders">Retour à la liste</a>
+</p>
+
+<%- include('../partials/footer') %>

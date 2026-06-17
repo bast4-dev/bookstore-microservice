@@ -1,0 +1,34 @@
+<%- include('../partials/header') %>
+
+<div class="page-head">
+  <h1>Modifier la commande</h1>
+</div>
+
+<% if (error) { %>
+  <p class="flash error"><%= error %></p>
+<% } %>
+
+<form action="/orders/<%= order.id %>" method="POST" class="form">
+  <label>
+    Nom du client
+    <input type="text" name="customerName" value="<%= order.customerName %>" required />
+  </label>
+  <label>
+    Montant total (€)
+    <input type="number" step="0.01" name="totalAmount" value="<%= order.totalAmount %>" required />
+  </label>
+  <label>
+    Statut
+    <select name="status">
+      <% ['pending','paid','shipped','cancelled'].forEach(function (s) { %>
+        <option value="<%= s %>" <%= order.status === s ? 'selected' : '' %>><%= s %></option>
+      <% }); %>
+    </select>
+  </label>
+  <div class="form-actions">
+    <button type="submit" class="btn">Mettre à jour</button>
+    <a href="/orders">Annuler</a>
+  </div>
+</form>
+
+<%- include('../partials/footer') %>

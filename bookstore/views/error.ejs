@@ -1,0 +1,15 @@
+<%- include('partials/header') %>
+
+<div class="page-head">
+  <h1>Oups, une erreur est survenue</h1>
+</div>
+
+<p class="flash error"><%= message %></p>
+
+<% if (error && error.stack) { %>
+  <pre class="trace"><%= error.stack %></pre>
+<% } %>
+
+<p><a href="/books">Retour à la liste</a></p>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,93 @@
+services:
+  mongo:
+    image: mongo:7
+    container_name: bookstore-mongo
+    restart: unless-stopped
+    networks:
+      - bookstore-net
+    volumes:
+      - mongo-data:/data/db
+
+  inventory:
+    build: ./books-api
+    container_name: inventory-service
+    restart: unless-stopped
+    environment:
+      - HOST=0.0.0.0
+      - PORT=3000
+      - MONGO_URL=mongodb://mongo:27017/bookstore
+    ports:
+      - "3000:3000"
+    depends_on:
+      - mongo
+    networks:
+      - bookstore-net
+
+  order:
+    build: ./order-service
+    container_name: order-service
+    restart: unless-stopped
+    environment:
+      - HOST=0.0.0.0
+      - PORT=3001
+      - MONGO_URL=mongodb://mongo:27017/bookstore
+    ports:
+      - "3001:3001"
+    depends_on:
+      - mongo
+    networks:
+      - bookstore-net
+
+  payment:
+    build: ./payment-service
+    container_name: payment-service
+    restart: unless-stopped
+    environment:
+      - HOST=0.0.0.0
+      - PORT=3002
+      - MONGO_URL=mongodb://mongo:27017/bookstore
+    ports:
+      - "3002:3002"
+    depends_on:
+      - mongo
+    networks:
+      - bookstore-net
+
+  gateway:
+    build: ./api-gateway
+    container_name: api-gateway
+    restart: unless-stopped
+    environment:
+      - PORT=9001
+      - INVENTORY_URL=http://inventory:3000
+      - ORDERS_URL=http://order:3001
+      - PAYMENTS_URL=http://payment:3002
+    ports:
+      - "9001:9001"
+    depends_on:
+      - inventory
+      - order
+      - payment
+    networks:
+      - bookstore-net
+
+  web:
+    build: ./bookstore
+    container_name: bookstore-web-app
+    restart: unless-stopped
+    environment:
+      - PORT=8082
+      - GATEWAY_URL=http://gateway:9001
+    ports:
+      - "8082:8082"
+    depends_on:
+      - gateway
+    networks:
+      - bookstore-net
+
+networks:
+  bookstore-net:
+    driver: bridge
+
+volumes:
+  mongo-data:

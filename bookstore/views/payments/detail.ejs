@@ -1,0 +1,27 @@
+<%- include('../partials/header') %>
+
+<div class="page-head">
+  <h1>Paiement</h1>
+</div>
+
+<dl class="details">
+  <dt>Commande (orderId)</dt>
+  <dd class="mono"><%= payment.orderId %></dd>
+  <dt>Montant</dt>
+  <dd><%= payment.amount %> €</dd>
+  <dt>Méthode</dt>
+  <dd><%= payment.paymentMethod %></dd>
+  <dt>Statut</dt>
+  <dd><%= payment.status %></dd>
+  <dt>Date</dt>
+  <dd><%= payment.paymentDate %></dd>
+  <dt>Identifiant</dt>
+  <dd class="mono"><%= payment.id %></dd>
+</dl>
+
+<p class="actions-row">
+  <a class="btn" href="/payments/<%= payment.id %>/edit">Modifier</a>
+  <a href="/payments">Retour à la liste</a>
+</p>
+
+<%- include('../partials/footer') %>
